@@ -1,29 +1,26 @@
-import { Canvas } from "@react-three/fiber";
-import { Environment, useGLTF } from "@react-three/drei";
-import LazyLoad from "react-lazyload";
+import { lazy, Suspense, useRef } from "react";
 
-import Logo3D from "./Logo3D";
+import ErrorBoundary from "@/components/ErrorBoundary";
+import useNearViewport from "@/hooks/useNearViewport";
 
-import { logos } from "@/contents/ContactContent";
-
-// Preloader 3D model
-logos.forEach((logo) => {
-  useGLTF.preload(logo.path);
-});
+// Separate chunk: three.js is downloaded only when the visitor scrolls near Contact
+const Scene3D = lazy(() => import("./Scene3D"));
 
 const CanvasWrapper = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isNear = useNearViewport(containerRef, "1000px");
+
   return (
-    <LazyLoad height={320} offset={1000}>
-      <div className="w-full h-80">
-        <Canvas>
-          <ambientLight intensity={5} />
-          <Environment preset="park" />
-          {logos.map(({ path, pos, link }, i) => (
-            <Logo3D key={`logo-${i}`} path={path} pos={pos} link={link} />
-          ))}
-        </Canvas>
-      </div>
-    </LazyLoad>
+    <div ref={containerRef} className="w-full h-80">
+      {isNear && (
+        // If the chunk fails to download (offline, or an old tab after a new deploy), keep the empty box instead of a blank page
+        <ErrorBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <Scene3D />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+    </div>
   );
 };
 
