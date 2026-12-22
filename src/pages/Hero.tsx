@@ -45,7 +45,7 @@ const Hero = () => {
   });
 
   return (
-    <PageContainer className="bg-gradient-to-b from-secondary to-primary">
+    <PageContainer className="bg-linear-to-b/srgb from-secondary to-primary">
       <div ref={heroContentRef} className="min-h-screen flex flex-col justify-between items-center">
         {/* Title */}
         <div className="max-w-5xl pt-36 flex flex-col gap-5 text-center">

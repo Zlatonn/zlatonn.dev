@@ -2,6 +2,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
+// When you switch this image, change its preload in index.html too
 // import rotateTextPic from "/images/OpenToWork.webp";
 import rotateTextPic from "/images/KeepLearning.webp";
 

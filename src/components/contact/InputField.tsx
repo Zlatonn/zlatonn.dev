@@ -22,7 +22,7 @@ const InputField = ({ id, label, formType, inputType, placeholder, register, err
             message: `Invalid ${id} format.`,
           },
         })}
-        className="bg-light/50 placeholder:text-light border-none outline-none"
+        className="bg-light/50 placeholder:text-light border-none outline-hidden"
       />
     ) : (
       <Textarea
@@ -35,7 +35,7 @@ const InputField = ({ id, label, formType, inputType, placeholder, register, err
             message: `Invalid ${id} format.`,
           },
         })}
-        className="bg-light/50 placeholder:text-light border-none outline-none"
+        className="bg-light/50 placeholder:text-light border-none outline-hidden"
       />
     )}
 

@@ -11,12 +11,32 @@
 @import "@fontsource/poppins/600-italic.css";
 @import "@fontsource/poppins/700-italic.css";
 @import "@fontsource/poppins/800-italic.css";
+@import "tailwindcss" source("./");
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Without this, dark: classes follow the visitor's system setting */
+@custom-variant dark (&:is(.dark *));
 
-@layer {
+@theme {
+  --color-primary: #76abae;
+  --color-secondary: #222831;
+  --color-accent: #f3eac2;
+  --color-light: #eeeeee;
+  --color-orange-300: #fdba74;
+
+  --font-sans: "Poppins", sans-serif;
+  --font-code: "Source Code Pro", monospace;
+  --font-display: "Silkscreen", sans-serif;
+  --font-icon: "Rammetto One", sans-serif;
+
+  /* In px (the default is rem) so they switch together with the 768px checks in the GSAP code */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+@layer base {
   body {
     margin: 0;
     padding: 0;
@@ -24,5 +44,15 @@
     width: 100dvw;
     overflow-x: hidden;
     @apply font-sans;
+  }
+
+  /* Font Awesome 7 makes every icon 1.25em wide: this keeps each icon at its own width */
+  :root {
+    --fa-width: auto;
+  }
+
+  /* Tailwind 4 no longer gives buttons a pointer cursor */
+  button:not(:disabled) {
+    cursor: pointer;
   }
 }

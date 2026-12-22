@@ -84,7 +84,7 @@ const Navbar = () => {
   return (
     <>
       {/* Background layer */}
-      <div className="fixed inset-x-0 h-14 bg-secondary/5 shadow-sm backdrop-blur-sm z-[11]"></div>
+      <div className="fixed inset-x-0 h-14 bg-secondary/5 shadow-xs backdrop-blur-xs z-[11]"></div>
 
       {/* Main navbar content */}
       <div className="fixed inset-x-0 h-14 px-4 sm:px-6 flex justify-between items-center z-[12]">
