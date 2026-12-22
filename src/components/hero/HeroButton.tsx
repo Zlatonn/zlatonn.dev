@@ -25,7 +25,8 @@ const HeroButton = ({ title, link, className }: Props) => {
 
   return (
     <div className={`my-3 md:my-7 ${className}`}>
-      <Button className="bg-light shadow-sm shadow-secondary rounded-full text-secondary hover:bg-gradient-to-r hover:from-light hover:to-accent hover:rotate-3 transition-all duration-300">
+      {/* hover:bg-light replaces the dark hover color of Button, which would flash when the gradient goes away */}
+      <Button className="bg-light shadow-xs shadow-secondary rounded-full text-secondary hover:bg-light hover:bg-linear-to-r/srgb hover:from-light hover:to-accent hover:rotate-3 transition-all duration-300">
         <a href={link} target="_blank" className="flex gap-1 items-center">
           <FontAwesomeIcon ref={rightArrowRef} icon={faChevronRight} />
           {title}
