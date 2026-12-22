@@ -64,7 +64,7 @@ const Contact = () => {
   };
 
   return (
-    <PageContainer className="relative min-h-screen w-screen bg-gradient-to-b from-secondary to-primary">
+    <PageContainer className="relative min-h-screen w-screen bg-linear-to-b/srgb from-secondary to-primary">
       {/* Main container with gradient background */}
       <div className="py-28 flex flex-col items-center gap-20 lg:gap-40">
         {/* Page title */}
@@ -96,13 +96,13 @@ const Contact = () => {
               />
             ))}
 
-            {/* Submit Button */}
+            {/* Submit Button. hover:bg-accent replaces the dark hover color of Button, which would flash when the gradient goes away */}
             <Button
               type="submit"
               disabled={loading}
               className="w-full rounded-md mt-5 text-secondary bg-accent
-                         hover:bg-gradient-to-r hover:from-light hover:to-accent
-                         hover:shadow-sm hover:shadow-secondary 
+                         hover:bg-accent hover:bg-linear-to-r/srgb hover:from-light hover:to-accent
+                         hover:shadow-xs hover:shadow-secondary 
                          transition-all duration-500"
             >
               {loading ? "SUBMITING..." : "SUBMIT"}
