@@ -46,6 +46,11 @@
     @apply font-sans;
   }
 
+  /* Font Awesome 7 makes every icon 1.25em wide: this keeps each icon at its own width */
+  :root {
+    --fa-width: auto;
+  }
+
   /* Tailwind 4 no longer gives buttons a pointer cursor */
   button:not(:disabled) {
     cursor: pointer;
